@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "./config";
 
 function AdminDashboard({ onClose }) {
   const [products, setProducts] = useState([]);
@@ -27,7 +28,7 @@ function AdminDashboard({ onClose }) {
   const fetchProducts = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/products"
+        `${API_URL}/api/products`
       );
 
       const data = await response.json();
@@ -53,7 +54,7 @@ function AdminDashboard({ onClose }) {
   const fetchOrders = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/orders",
+        `${API_URL}/api/orders`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -116,8 +117,8 @@ function AdminDashboard({ onClose }) {
     setMessage("");
 
     const url = editingProduct
-      ? `http://localhost:5000/api/products/${editingProduct._id}`
-      : "http://localhost:5000/api/products";
+      ? `${API_URL}/api/products/${editingProduct._id}`
+      : `${API_URL}/api/products`;
 
     const method = editingProduct
       ? "PUT"
@@ -198,7 +199,7 @@ function AdminDashboard({ onClose }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/products/${id}`,
+        `${API_URL}/api/products/${id}`,
         {
           method: "DELETE",
           headers: {
@@ -238,7 +239,7 @@ function AdminDashboard({ onClose }) {
   ) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/orders/${orderId}/status`,
+        `${API_URL}/api/orders/${orderId}/status`,
         {
           method: "PUT",
           headers: {

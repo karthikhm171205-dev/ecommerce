@@ -3,7 +3,7 @@ import "./App.css";
 import AdminDashboard from "./AdminDashboard";
 import ProductDetails from "./ProductDetails";
 
-const API_URL = "https://ecommerce-ad0t.onrender.com";
+import { API_URL } from "./config";
 
 function App() {
   const [products, setProducts] = useState([]);
