@@ -28,10 +28,15 @@ async function connectToDatabase() {
         throw new Error("MONGO_URI environment variable is not configured");
     }
     if (!dbPromise) {
-        dbPromise = mongoose.connect(process.env.MONGO_URI).catch((err) => {
-            dbPromise = null;
-            throw err;
-        });
+        dbPromise = mongoose
+            .connect(process.env.MONGO_URI, {
+                maxPoolSize: 10,
+                serverSelectionTimeoutMS: 5000
+            })
+            .catch((err) => {
+                dbPromise = null;
+                throw err;
+            });
     }
     await dbPromise;
 }

@@ -9,7 +9,19 @@ const router = express.Router();
 // GET all products
 router.get("/", async (req, res) => {
     try {
-        const products = await Product.find().sort({ createdAt: -1 });
+        const products = await Product.find()
+            .select("-__v")
+            .sort({ createdAt: -1 })
+            .lean();
+
+        if (req.query.fresh === "1") {
+            res.set("Cache-Control", "no-store");
+        } else {
+            res.set(
+                "Cache-Control",
+                "public, s-maxage=30, stale-while-revalidate=120"
+            );
+        }
 
         res.status(200).json(products);
     } catch (error) {
@@ -30,7 +42,9 @@ router.get("/:id", async (req, res) => {
             });
         }
 
-        const product = await Product.findById(req.params.id);
+        const product = await Product.findById(req.params.id)
+            .select("-__v")
+            .lean();
 
         if (!product) {
             return res.status(404).json({
@@ -38,6 +52,10 @@ router.get("/:id", async (req, res) => {
             });
         }
 
+        res.set(
+            "Cache-Control",
+            "public, s-maxage=30, stale-while-revalidate=120"
+        );
         res.status(200).json(product);
     } catch (error) {
         console.error("Get Product Error:", error.message);

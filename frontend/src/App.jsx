@@ -70,10 +70,10 @@ function App() {
   // LOAD PRODUCTS
   // ==========================================
 
-  async function loadProducts() {
+  async function loadProducts(fresh = false) {
     try {
       const response = await fetch(
-        `${API_URL}/api/products`
+        `${API_URL}/api/products${fresh ? "?fresh=1" : ""}`
       );
 
       const data = await response.json();
@@ -428,7 +428,7 @@ function App() {
         "Order placed successfully!"
       );
 
-      await loadProducts();
+      await loadProducts(true);
       await loadOrders();
 
       setShowCheckout(false);

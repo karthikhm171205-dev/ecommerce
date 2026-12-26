@@ -28,7 +28,7 @@ function AdminDashboard({ onClose }) {
   const fetchProducts = async () => {
     try {
       const response = await fetch(
-        `${API_URL}/api/products`
+        `${API_URL}/api/products?fresh=1`
       );
 
       const data = await response.json();
